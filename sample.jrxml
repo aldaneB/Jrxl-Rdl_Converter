@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="SampleReport" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+    <parameter name="ReportTitle" class="java.lang.String"/>
+    <queryString><![CDATA[SELECT 1 AS Value]]></queryString>
+    <field name="Value" class="java.lang.Integer"/>
+    <detail>
+        <band height="120" splitType="Stretch">
+            <staticText>
+                <reportElement x="0" y="0" width="200" height="30" uuid="staticText1" forecolor="#0000FF" backcolor="#EEEEEE"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font fontName="Arial" size="14" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Hello World]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="40" width="200" height="30" uuid="textField1"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font fontName="Arial" size="12"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{Value}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>
+
