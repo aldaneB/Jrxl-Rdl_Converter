@@ -1,0 +1,2337 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/authoringmetadata">
+  <rd:ReportUnitType>Mm</rd:ReportUnitType>
+  <rd:ReportID>2245cbdc-d5c1-48d7-b0f0-57b7cc00eddd</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>JRXML Converter</am:Name>
+      <am:Version>1.0.0.0</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>JRXML Converter</am:Name>
+      <am:Version>1.0.0.0</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2025-11-12T10:59:36.294742Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DefaultDataSource">
+      <rd:SecurityType>Integrated</rd:SecurityType>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=localhost;Initial Catalog=YourDatabase</ConnectString>
+        <IntegratedSecurity>true</IntegratedSecurity>
+      </ConnectionProperties>
+      <rd:DataSourceID>901b9ef8-05f9-4a3b-b11e-6c9c7cc694a9</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <ReportParameters>
+    <ReportParameter Name="clientid">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>$P{clientid}</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Clientid</Prompt>
+      <Hidden>false</Hidden>
+    </ReportParameter>
+    <ReportParameter Name="logo_uri">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>$P{logo_uri}</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Logo Uri</Prompt>
+      <Hidden>false</Hidden>
+    </ReportParameter>
+    <ReportParameter Name="SUBREPORT_DIR">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>"\\\\venus3.lan.barita.com\\biims_live_fv\\reports\\Client agreement form - Individual\\"</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Subreport Dir</Prompt>
+      <Hidden>false</Hidden>
+    </ReportParameter>
+  </ReportParameters>
+  <DataSets>
+    <DataSet Name="MainDataSet">
+      <Query>
+        <DataSourceName>DefaultDataSource</DataSourceName>
+        <CommandText>{CALL SP_REPORT_CLIENT_AGREEMENT_FORM_V2($P{clientid})}</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="client_start_date">
+          <DataField>client_start_date</DataField>
+          <rd:TypeName>DateTime</rd:TypeName>
+        </Field>
+        <Field Name="is_immigrant">
+          <DataField>is_immigrant</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="is_foreign_citizen">
+          <DataField>is_foreign_citizen</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="is_local">
+          <DataField>is_local</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="is_dual">
+          <DataField>is_dual</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="projected_inv_level_id">
+          <DataField>projected_inv_level_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="crp_id">
+          <DataField>crp_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="category_id">
+          <DataField>category_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="citizenship_country">
+          <DataField>citizenship_country</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="country_residence">
+          <DataField>country_residence</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="country_of_birth">
+          <DataField>country_of_birth</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_type_id">
+          <DataField>client_type_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="special_instructions">
+          <DataField>special_instructions</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="comment">
+          <DataField>comment</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="account_name">
+          <DataField>account_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="contact_person">
+          <DataField>contact_person</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="nature_of_business">
+          <DataField>nature_of_business</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="business_trn_no">
+          <DataField>business_trn_no</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="business_ssn_no">
+          <DataField>business_ssn_no</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="business_tin_no">
+          <DataField>business_tin_no</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="trading_name">
+          <DataField>trading_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="business_description">
+          <DataField>business_description</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="major_suppliers">
+          <DataField>major_suppliers</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="is_trustee_company">
+          <DataField>is_trustee_company</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="is_nominee_sharehdr_or_has_bearer_form_shares">
+          <DataField>is_nominee_sharehdr_or_has_bearer_form_shares</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="tax_id">
+          <DataField>tax_id</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_title">
+          <DataField>client_title</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="first_name">
+          <DataField>first_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mid_names">
+          <DataField>mid_names</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="maiden_name">
+          <DataField>maiden_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="business_last_name">
+          <DataField>business_last_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="DOB">
+          <DataField>DOB</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="emp_status_code">
+          <DataField>emp_status_code</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="employer_name">
+          <DataField>employer_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="employer_address">
+          <DataField>employer_address</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="employer_phone">
+          <DataField>employer_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="employer_parish_state">
+          <DataField>employer_parish_state</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="employer_zip_post_code">
+          <DataField>employer_zip_post_code</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="employment_years">
+          <DataField>employment_years</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="employment_details">
+          <DataField>employment_details</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="is_securities_or_brokerage">
+          <DataField>is_securities_or_brokerage</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="securities_or_brokerage_details">
+          <DataField>securities_or_brokerage_details</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="has_insider_info_privilege">
+          <DataField>has_insider_info_privilege</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="insider_info_privilege_details">
+          <DataField>insider_info_privilege_details</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="has_public_company_ctrl_pos">
+          <DataField>has_public_company_ctrl_pos</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="public_company_ctrl_pos_det">
+          <DataField>public_company_ctrl_pos_det</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="is_stock_exchange_member">
+          <DataField>is_stock_exchange_member</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="stock_exchange_member_det">
+          <DataField>stock_exchange_member_det</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="occupation">
+          <DataField>occupation</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="annual_income_range_desc">
+          <DataField>annual_income_range_desc</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="has_alt_src_of_fund">
+          <DataField>has_alt_src_of_fund</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="alt_src_of_fund">
+          <DataField>alt_src_of_fund</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="source_of_funds_id">
+          <DataField>source_of_funds_id</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="name_of_giver">
+          <DataField>name_of_giver</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="relationship_with_giver">
+          <DataField>relationship_with_giver</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="nationality">
+          <DataField>nationality</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="trn_no">
+          <DataField>trn_no</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="ssn_no">
+          <DataField>ssn_no</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="tin_no">
+          <DataField>tin_no</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="sex">
+          <DataField>sex</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="marital_status">
+          <DataField>marital_status</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="is_pep">
+          <DataField>is_pep</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="pep_details">
+          <DataField>pep_details</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="primary_address">
+          <DataField>primary_address</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mailing_address">
+          <DataField>mailing_address</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="previous_address">
+          <DataField>previous_address</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="address1">
+          <DataField>address1</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="primary_address1">
+          <DataField>primary_address1</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="primary_address2">
+          <DataField>primary_address2</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="primary_address3">
+          <DataField>primary_address3</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="primary_parish_state">
+          <DataField>primary_parish_state</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="primary_country_name">
+          <DataField>primary_country_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="primary_zip_post_code">
+          <DataField>primary_zip_post_code</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mailing_address1">
+          <DataField>mailing_address1</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mailing_address2">
+          <DataField>mailing_address2</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mailing_address3">
+          <DataField>mailing_address3</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mailing_parish_state">
+          <DataField>mailing_parish_state</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mailing_country_name">
+          <DataField>mailing_country_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mailing_zip_post_code">
+          <DataField>mailing_zip_post_code</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="previous_address1">
+          <DataField>previous_address1</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="previous_address2">
+          <DataField>previous_address2</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="previous_address3">
+          <DataField>previous_address3</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="previous_parish_state">
+          <DataField>previous_parish_state</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="previous_country_name">
+          <DataField>previous_country_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="previous_zip_post_code">
+          <DataField>previous_zip_post_code</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="home_phone">
+          <DataField>home_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="work_phone">
+          <DataField>work_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="cell_phone">
+          <DataField>cell_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="fax_number">
+          <DataField>fax_number</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="email">
+          <DataField>email</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="source_of_funds">
+          <DataField>source_of_funds</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="hold_mail">
+          <DataField>hold_mail</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="need_online_access">
+          <DataField>need_online_access</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="allow_info_share_in_group">
+          <DataField>allow_info_share_in_group</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="subscribe">
+          <DataField>subscribe</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="is_nffe">
+          <DataField>is_nffe</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="nffe_type_id">
+          <DataField>nffe_type_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="financial_institution_type_id">
+          <DataField>financial_institution_type_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="exempt_beneficial_owner">
+          <DataField>exempt_beneficial_owner</DataField>
+          <rd:TypeName>Boolean</rd:TypeName>
+        </Field>
+        <Field Name="exempt_beneficial_owner_answer">
+          <DataField>exempt_beneficial_owner_answer</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="giin">
+          <DataField>giin</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="mother_maiden_name">
+          <DataField>mother_maiden_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="is_third_party_operated">
+          <DataField>is_third_party_operated</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="third_party_operated_det">
+          <DataField>third_party_operated_det</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="annual_gross_income">
+          <DataField>annual_gross_income</DataField>
+          <rd:TypeName>Float</rd:TypeName>
+        </Field>
+        <Field Name="initial_funding_amt">
+          <DataField>initial_funding_amt</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="bank_name">
+          <DataField>bank_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="bank_branch">
+          <DataField>bank_branch</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="bank_phone">
+          <DataField>bank_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="bank_account_no">
+          <DataField>bank_account_no</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="years_with_bank">
+          <DataField>years_with_bank</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="bank_contact">
+          <DataField>bank_contact</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_name">
+          <DataField>client_ref_1_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_name">
+          <DataField>client_ref_2_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_address">
+          <DataField>client_ref_1_address</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_address">
+          <DataField>client_ref_2_address</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_type_id">
+          <DataField>client_ref_1_type_id</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_type_id">
+          <DataField>client_ref_2_type_id</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_home_phone">
+          <DataField>client_ref_1_home_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_home_phone">
+          <DataField>client_ref_2_home_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_cell_phone">
+          <DataField>client_ref_1_cell_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_cell_phone">
+          <DataField>client_ref_2_cell_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_office_phone">
+          <DataField>client_ref_1_office_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_office_phone">
+          <DataField>client_ref_2_office_phone</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_occupation">
+          <DataField>client_ref_1_occupation</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_occupation">
+          <DataField>client_ref_2_occupation</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_confirmation_method_id">
+          <DataField>client_ref_1_confirmation_method_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_confirmation_method_id">
+          <DataField>client_ref_2_confirmation_method_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_1_type">
+          <DataField>client_ref_1_type</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_ref_2_type">
+          <DataField>client_ref_2_type</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_document_comment">
+          <DataField>client_document_comment</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_document_expiry_date">
+          <DataField>client_document_expiry_date</DataField>
+          <rd:TypeName>DateTime</rd:TypeName>
+        </Field>
+        <Field Name="client_document_id_num">
+          <DataField>client_document_id_num</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_document_issue_date">
+          <DataField>client_document_issue_date</DataField>
+          <rd:TypeName>DateTime</rd:TypeName>
+        </Field>
+        <Field Name="document_type_code">
+          <DataField>document_type_code</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="document_type_name">
+          <DataField>document_type_name</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="investor_knowledge_base_desc">
+          <DataField>investor_knowledge_base_desc</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="projected_investment_levels_desc">
+          <DataField>projected_investment_levels_desc</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="deposit_frequency_desc">
+          <DataField>deposit_frequency_desc</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="risk_preference">
+          <DataField>risk_preference</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="fatca_question_letter">
+          <DataField>fatca_question_letter</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="fatca_require_input">
+          <DataField>fatca_require_input</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="fatca_answer">
+          <DataField>fatca_answer</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="investment_management_authority_id">
+          <DataField>investment_management_authority_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+        <Field Name="communication_modes">
+          <DataField>communication_modes</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="investment_codes">
+          <DataField>investment_codes</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="investment_objective_ids">
+          <DataField>investment_objective_ids</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="client_source_of_fund_ids">
+          <DataField>client_source_of_fund_ids</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="initial_sof">
+          <DataField>initial_sof</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="ongoing_sof">
+          <DataField>ongoing_sof</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="no_tin_reason_explanation">
+          <DataField>no_tin_reason_explanation</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="nationality_other">
+          <DataField>nationality_other</DataField>
+          <rd:TypeName>String</rd:TypeName>
+        </Field>
+        <Field Name="net_liquid_assets">
+          <DataField>net_liquid_assets</DataField>
+          <rd:TypeName>Float</rd:TypeName>
+        </Field>
+        <Field Name="net_fixed_assets">
+          <DataField>net_fixed_assets</DataField>
+          <rd:TypeName>Float</rd:TypeName>
+        </Field>
+        <Field Name="since_what_date">
+          <DataField>since_what_date</DataField>
+          <rd:TypeName>DateTime</rd:TypeName>
+        </Field>
+        <Field Name="pep_category_id">
+          <DataField>pep_category_id</DataField>
+          <rd:TypeName>Integer</rd:TypeName>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Width>215.9mm</Width>
+      <Body>
+        <Height>239.39999999999998mm</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+        <ReportItems>
+          <Rectangle Name="band_2576613331232">
+            <Top>0.0mm</Top>
+            <Left>0mm</Left>
+            <Height>155.31mm</Height>
+            <Width>215.9mm</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+            <ReportItems>
+              <Rectangle Name="rectangle_2576613331312">
+                <Top>103.45mm</Top>
+                <Left>0.0mm</Left>
+                <Height>10.58mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613331712">
+                <Top>7.14mm</Top>
+                <Left>0.0mm</Left>
+                <Height>51.59mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613332112">
+                <Top>1.59mm</Top>
+                <Left>0.0mm</Left>
+                <Height>5.56mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#041B57</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613332512">
+                <Top>75.14mm</Top>
+                <Left>0.0mm</Left>
+                <Height>11.38mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613332912">
+                <Top>54.77mm</Top>
+                <Left>2.65mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613333312">
+                <Top>54.77mm</Top>
+                <Left>79.64mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613333712">
+                <Top>64.03mm</Top>
+                <Left>0.0mm</Left>
+                <Height>11.38mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613334112">
+                <Top>54.77mm</Top>
+                <Left>107.42mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613334512">
+                <Top>54.77mm</Top>
+                <Left>27.52mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613334912">
+                <Top>54.77mm</Top>
+                <Left>51.59mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613335312">
+                <Top>133.61mm</Top>
+                <Left>0.0mm</Left>
+                <Height>10.58mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2576613335712">
+                <Top>123.03mm</Top>
+                <Left>0.0mm</Left>
+                <Height>10.58mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Textbox Name="textField_2576613336112">
+                <Top>54.24mm</Top>
+                <Left>107.42mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613336672">
+                <Top>54.24mm</Top>
+                <Left>2.65mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613337232">
+                <Top>54.24mm</Top>
+                <Left>27.52mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613337792">
+                <Top>54.24mm</Top>
+                <Left>51.59mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613338352">
+                <Top>54.24mm</Top>
+                <Left>79.64mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613338912">
+                <Top>54.24mm</Top>
+                <Left>110.6mm</Left>
+                <Height>3.17mm</Height>
+                <Width>7.67mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>None</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613339472">
+                <Top>54.24mm</Top>
+                <Left>82.81mm</Left>
+                <Height>3.17mm</Height>
+                <Width>4.76mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>All</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613340032">
+                <Top>54.24mm</Top>
+                <Left>54.77mm</Left>
+                <Height>3.17mm</Height>
+                <Width>11.64mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Telephone</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613340592">
+                <Top>54.24mm</Top>
+                <Left>30.69mm</Left>
+                <Height>3.17mm</Height>
+                <Width>5.82mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Fax</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613341152">
+                <Top>54.24mm</Top>
+                <Left>5.82mm</Left>
+                <Height>3.17mm</Height>
+                <Width>5.82mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Email</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613341712">
+                <Top>50.27mm</Top>
+                <Left>1.85mm</Left>
+                <Height>3.17mm</Height>
+                <Width>46.57mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Select mode of communication:</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613342352">
+                <Top>2.65mm</Top>
+                <Left>1.06mm</Left>
+                <Height>3.44mm</Height>
+                <Width>58.21mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>9pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Color>#FFFFFF</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>ELECTRONIC COMMUNICATION INDEMNITY</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613342992">
+                <Top>118.27mm</Top>
+                <Left>0.0mm</Left>
+                <Height>4.76mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>9pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Color>#FFFFFF</Color>
+                  <BackgroundColor>#042557</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>OFFICAL USE ONLY</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613409632">
+                <Top>58.74mm</Top>
+                <Left>0.0mm</Left>
+                <Height>5.29mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                  <BackgroundColor>#CCCCCC</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>INFORMATION SHARING</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613410592">
+                <Top>7.41mm</Top>
+                <Left>1.06mm</Left>
+                <Height>42.33mm</Height>
+                <Width>149.49mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>I/We hereby request that BARITA (which term shall, as applicable include Barita Investments Limited and/or Barita Unit Trusts Management Company Limited) accept intructions and communications from me/us by facsimile and electronic mail and in consideration of BARITA doing so I/we hereby agree as follows:
+(a) that BARITA may (in its discretion) act on electronic communications made by me/us from time to time and I/we voluntarily and with full knowledge take and assume anyand all risks associated therewith; (b) that once electronic communications are sent to BARITA by me/us, BARITA shall have no obligation to check or verify the authenticity
+or accuracy of electronic communications purporting to have been sent by me/us save and except that they have originated from the electronic mail address,facsimile or telephone number provided by me/us to BARITA and BARITA may act thereon as if same had been duly given by me/us; (c) that in acting on such electronic communications,
+BARITA shall be deemed to have acted properly and to have fully performed all obligations owed to me/us, notwithstanding that such electronic communications may have been initiated, sent or otherwise communicated in error or fraudulently, and I/we shall be bound by such instructions on which BARITA may act, if BARITA has in good faith
+acted in the belief that such electronic instructions were given by me/us; (d) that BARITA may, in its absolute discretion, decline to act on or in accordance with the whole or any part of an electronic communication pending further enquiry or further confirmation (whether written or otherwise) by me/us, so however that BARITA shall not be under
+any obligation to so decline in any case, and BARITA shall in no event or circumstances be liable in any respect for not so declining; (e) that communications sent by electronicmeans can sometimes only be carried out during the normal business hours of BARITA; (f) that BARITA will not be required to act on electronic communications unless they are sent from an electronic mail address, facsimile or telephone number previously notified to BARITA and (g) to release BARITA from and indemnify BARITA against all claims,losses, damages, costs and expenses howsoever arising in consequence of, or in any way related to BARITA having acted in accordance with the whole or any part of anyelectronic communication or having exercised (or failed to exercise) the discretion conferred upon BARITA hereunder</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613411072">
+                <Top>65.35mm</Top>
+                <Left>1.06mm</Left>
+                <Height>11.11mm</Height>
+                <Width>121.18mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>I/We hereby provide my/our consent for BARITA to share my/our data with affiliates of BARITA for Know-Your-Customer purposes, which
+due diligence data is required for any contract (s) and/or financial or other business dealings which I/We may have with an affiliate of
+BARITA</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Line Name="line_2576613411552">
+                <Top>64.03mm</Top>
+                <Left>118.0mm</Left>
+                <Height>11.38mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Line Name="line_2576613411952">
+                <Top>64.03mm</Top>
+                <Left>134.94mm</Left>
+                <Height>11.38mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Textbox Name="staticText_2576613412352">
+                <Top>64.56mm</Top>
+                <Left>123.56mm</Left>
+                <Height>2.65mm</Height>
+                <Width>4.76mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>YES</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613412832">
+                <Top>64.82mm</Top>
+                <Left>140.76mm</Left>
+                <Height>2.65mm</Height>
+                <Width>4.76mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>NO</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613413312">
+                <Top>76.46mm</Top>
+                <Left>1.06mm</Left>
+                <Height>10.32mm</Height>
+                <Width>121.18mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>I/We hereby provide my/our consent for BARITA to use my/our contact information to promote or directly market products and/or services of BARITA and/or any affiliates of BARITA and BARITA and/or its affiliates may communicate directly with me/us through various channels
+(whether electronic or otherwise) using this contact information</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613413792">
+                <Top>76.46mm</Top>
+                <Left>123.82mm</Left>
+                <Height>2.65mm</Height>
+                <Width>4.76mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>YES</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613414272">
+                <Top>75.67mm</Top>
+                <Left>141.29mm</Left>
+                <Height>2.65mm</Height>
+                <Width>4.76mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>NO</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Line Name="line_2576613414752">
+                <Top>75.41mm</Top>
+                <Left>118.0mm</Left>
+                <Height>11.38mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Line Name="line_2576613415152">
+                <Top>75.41mm</Top>
+                <Left>134.94mm</Left>
+                <Height>11.38mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Rectangle Name="rectangle_2576613415552">
+                <Top>86.52mm</Top>
+                <Left>0.0mm</Left>
+                <Height>16.93mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Textbox Name="staticText_2576613415952">
+                <Top>87.84mm</Top>
+                <Left>1.06mm</Left>
+                <Height>3.44mm</Height>
+                <Width>96.04mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>By Signing below you and your signing authorities cerify that:</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613416432">
+                <Top>92.34mm</Top>
+                <Left>7.41mm</Left>
+                <Height>6.88mm</Height>
+                <Width>144.2mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>•     The information recorded on this Application is true and complete. This includes your representations on the RoadMap, which you have also acknowledged as being
+        accurate, and which forms part of this Individual Client Information Application.</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613416912">
+                <Top>99.22mm</Top>
+                <Left>7.41mm</Left>
+                <Height>3.17mm</Height>
+                <Width>138.91mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>•       I certify that I am of legal age (ie.18 years and over) by signing hereunder.</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613417392">
+                <Top>105.04mm</Top>
+                <Left>12.17mm</Left>
+                <Height>3.97mm</Height>
+                <Width>18.26mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>(Please Print Name)</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613417872">
+                <Top>105.04mm</Top>
+                <Left>2.38mm</Left>
+                <Height>3.97mm</Height>
+                <Width>9.79mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Applicant</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613418352">
+                <Top>104.77mm</Top>
+                <Left>58.74mm</Left>
+                <Height>3.97mm</Height>
+                <Width>11.11mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Signature</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613418832">
+                <Top>105.04mm</Top>
+                <Left>108.48mm</Left>
+                <Height>3.7mm</Height>
+                <Width>6.09mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Date:</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613419312">
+                <Top>105.3mm</Top>
+                <Left>114.04mm</Left>
+                <Height>3.97mm</Height>
+                <Width>10.32mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>DD/MM/YY</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613419792">
+                <Top>109.01mm</Top>
+                <Left>2.65mm</Left>
+                <Height>4.76mm</Height>
+                <Width>48.68mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Fields!first_name.Value &amp;  " "  &amp;  =Fields!business_last_name.Value</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613420272">
+                <Top>108.74mm</Top>
+                <Left>108.21mm</Left>
+                <Height>4.76mm</Height>
+                <Width>38.89mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Format(new DateTime(, "dd-MM-yyyy"))</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Line Name="line_2576613420752">
+                <Top>103.45mm</Top>
+                <Left>55.83mm</Left>
+                <Height>10.58mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Line Name="line_2576613421152">
+                <Top>133.61mm</Top>
+                <Left>105.83mm</Left>
+                <Height>10.58mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Line Name="line_2576613421552">
+                <Top>103.45mm</Top>
+                <Left>105.57mm</Left>
+                <Height>10.58mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Line Name="line_2576613421952">
+                <Top>123.03mm</Top>
+                <Left>56.09mm</Left>
+                <Height>10.58mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Textbox Name="staticText_2576613422352">
+                <Top>124.62mm</Top>
+                <Left>108.74mm</Left>
+                <Height>3.7mm</Height>
+                <Width>6.09mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Date:</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613422832">
+                <Top>124.62mm</Top>
+                <Left>2.65mm</Left>
+                <Height>3.97mm</Height>
+                <Width>13.76mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Advisor Name</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613423312">
+                <Top>128.59mm</Top>
+                <Left>2.91mm</Left>
+                <Height>4.76mm</Height>
+                <Width>48.68mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Static Text</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Line Name="line_2576613423792">
+                <Top>123.03mm</Top>
+                <Left>105.83mm</Left>
+                <Height>10.58mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Textbox Name="staticText_2576613424192">
+                <Top>124.88mm</Top>
+                <Left>114.3mm</Left>
+                <Height>3.97mm</Height>
+                <Width>10.32mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>DD/MM/YY</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613424672">
+                <Top>124.35mm</Top>
+                <Left>59.0mm</Left>
+                <Height>3.97mm</Height>
+                <Width>17.46mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Advisor Signature</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613490752">
+                <Top>128.32mm</Top>
+                <Left>108.48mm</Left>
+                <Height>4.76mm</Height>
+                <Width>38.89mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Format(new DateTime(, "dd-MM-yyyy"))</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Line Name="line_2576613491232">
+                <Top>133.61mm</Top>
+                <Left>56.09mm</Left>
+                <Height>10.58mm</Height>
+                <Width>0.26mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <LineStyle>Solid</LineStyle>
+                <LineWidth>1pt</LineWidth>
+              </Line>
+              <Textbox Name="staticText_2576613491632">
+                <Top>139.17mm</Top>
+                <Left>2.91mm</Left>
+                <Height>4.76mm</Height>
+                <Width>48.68mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Static Text</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613492112">
+                <Top>135.2mm</Top>
+                <Left>108.74mm</Left>
+                <Height>3.7mm</Height>
+                <Width>6.09mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Date:</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613492592">
+                <Top>135.2mm</Top>
+                <Left>2.65mm</Left>
+                <Height>3.97mm</Height>
+                <Width>13.76mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Advisor Name</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613493072">
+                <Top>135.47mm</Top>
+                <Left>114.3mm</Left>
+                <Height>3.97mm</Height>
+                <Width>10.32mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>DD/MM/YY</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="staticText_2576613493552">
+                <Top>134.94mm</Top>
+                <Left>59.0mm</Left>
+                <Height>3.97mm</Height>
+                <Width>17.46mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Advisor Signature</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Textbox Name="textField_2576613494032">
+                <Top>138.91mm</Top>
+                <Left>108.48mm</Left>
+                <Height>4.76mm</Height>
+                <Width>38.89mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>7pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Format(new DateTime(, "dd-MM-yyyy"))</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Rectangle Name="rectangle_2576613494512">
+                <Top>69.59mm</Top>
+                <Left>124.35mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Textbox Name="textField_2576613494912">
+                <Top>69.85mm</Top>
+                <Left>125.15mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Rectangle Name="rectangle_2576613495552">
+                <Top>69.59mm</Top>
+                <Left>141.55mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Textbox Name="textField_2576613495952">
+                <Top>69.85mm</Top>
+                <Left>142.08mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Rectangle Name="rectangle_2576613496592">
+                <Top>80.7mm</Top>
+                <Left>125.15mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Textbox Name="textField_2576613496992">
+                <Top>80.96mm</Top>
+                <Left>125.94mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+              <Rectangle Name="rectangle_2576613497552">
+                <Top>80.43mm</Top>
+                <Left>141.82mm</Left>
+                <Height>2.12mm</Height>
+                <Width>2.12mm</Width>
+                <Style>
+                  <Color>#000000</Color>
+                  <BackgroundColor>#FFFFFF</BackgroundColor>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Textbox Name="textField_2576613497952">
+                <Top>80.7mm</Top>
+                <Left>142.35mm</Left>
+                <Height>2.65mm</Height>
+                <Width>2.65mm</Width>
+                <Style>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+                <CanGrow>false</CanGrow>
+                <KeepTogether>false</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>"&amp;#10004;"</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+              </Textbox>
+            </ReportItems>
+          </Rectangle>
+        </ReportItems>
+      </Body>
+      <Page>
+        <PageHeader>
+          <Height>10mm</Height>
+        </PageHeader>
+        <PageFooter>
+          <Height>10mm</Height>
+        </PageFooter>
+        <PageHeight>279.4mm</PageHeight>
+        <PageWidth>215.9mm</PageWidth>
+        <LeftMargin>5.29mm</LeftMargin>
+        <RightMargin>5.29mm</RightMargin>
+        <TopMargin>5.29mm</TopMargin>
+        <BottomMargin>5.29mm</BottomMargin>
+        <ColumnSpacing>0.13cm</ColumnSpacing>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+</Report>

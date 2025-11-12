@@ -1,0 +1,921 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="barita_client_agreement_form_page4" pageWidth="612" pageHeight="900" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c3b7ad70-d138-47f5-b4a3-bd50632bae67">
+	<property name="ireport.zoom" value="1.0791527394552884"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="165"/>
+	<subDataset name="dataset1" uuid="41399bcd-6784-42cb-84d3-16df97d01461"/>
+	<parameter name="clientid" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$P{clientid}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="signature_uri" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["http://venus3.lan.barita.com/biims_live/images/HLsignature.gif"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="logo_uri" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$P{logo_uri}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["\\\\venus3.lan.barita.com\\biims_live_fv\\reports\\Client agreement form - Individual\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="is_primary_account_holder" class="java.lang.Integer" isForPrompting="false">
+		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>
+	</parameter>
+	<parameter name="is_joint_account_holder" class="java.lang.Integer" isForPrompting="false">
+		<defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+	</parameter>
+	<parameter name="is_minor" class="java.lang.Integer" isForPrompting="false">
+		<defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+	</parameter>
+	<parameter name="print_type" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["new_account"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[{CALL SP_REPORT_CLIENT_AGREEMENT_FORM_V2($P{clientid})}]]>
+	</queryString>
+	<field name="client_start_date" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_immigrant" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_foreign_citizen" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_local" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_dual" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="projected_inv_level_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="crp_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="category_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="citizenship_country" class="java.lang.String"/>
+	<field name="country_residence" class="java.lang.String"/>
+	<field name="country_of_birth" class="java.lang.String"/>
+	<field name="client_type_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="special_instructions" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="comment" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="account_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="contact_person" class="java.lang.String"/>
+	<field name="nature_of_business" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="business_trn_no" class="java.lang.String"/>
+	<field name="business_ssn_no" class="java.lang.String"/>
+	<field name="business_tin_no" class="java.lang.String"/>
+	<field name="trading_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="business_description" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="major_suppliers" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_trustee_company" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_nominee_sharehdr_or_has_bearer_form_shares" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tax_id" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="client_title" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="first_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mid_names" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="maiden_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="business_last_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DOB" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="emp_status_code" class="java.lang.String"/>
+	<field name="employer_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employer_address" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employer_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employer_parish_state" class="java.lang.String"/>
+	<field name="employer_zip_post_code" class="java.lang.String"/>
+	<field name="employment_years" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employment_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_securities_or_brokerage" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="securities_or_brokerage_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="has_insider_info_privilege" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="insider_info_privilege_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="has_public_company_ctrl_pos" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="public_company_ctrl_pos_det" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_stock_exchange_member" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="stock_exchange_member_det" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="occupation" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annual_income_range_desc" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="has_alt_src_of_fund" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="alt_src_of_fund" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="source_of_funds_id" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="name_of_giver" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="relationship_with_giver" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nationality" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="trn_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="ssn_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tin_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="sex" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="marital_status" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_pep" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="pep_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primary_address" class="java.lang.String"/>
+	<field name="mailing_address" class="java.lang.String"/>
+	<field name="previous_address" class="java.lang.String"/>
+	<field name="address1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primary_address1" class="java.lang.String"/>
+	<field name="primary_address2" class="java.lang.String"/>
+	<field name="primary_address3" class="java.lang.String"/>
+	<field name="primary_parish_state" class="java.lang.String"/>
+	<field name="primary_country_name" class="java.lang.String"/>
+	<field name="primary_zip_post_code" class="java.lang.String"/>
+	<field name="mailing_address1" class="java.lang.String"/>
+	<field name="mailing_address2" class="java.lang.String"/>
+	<field name="mailing_address3" class="java.lang.String"/>
+	<field name="mailing_parish_state" class="java.lang.String"/>
+	<field name="mailing_country_name" class="java.lang.String"/>
+	<field name="mailing_zip_post_code" class="java.lang.String"/>
+	<field name="previous_address1" class="java.lang.String"/>
+	<field name="previous_address2" class="java.lang.String"/>
+	<field name="previous_address3" class="java.lang.String"/>
+	<field name="previous_parish_state" class="java.lang.String"/>
+	<field name="previous_country_name" class="java.lang.String"/>
+	<field name="previous_zip_post_code" class="java.lang.String"/>
+	<field name="home_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="work_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cell_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fax_number" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="email" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="source_of_funds" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="hold_mail" class="java.lang.Object">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="need_online_access" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="allow_info_share_in_group" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="subscribe" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_nffe" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nffe_type_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="financial_institution_type_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="exempt_beneficial_owner" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="exempt_beneficial_owner_answer" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="giin" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mother_maiden_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_third_party_operated" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="third_party_operated_det" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annual_gross_income" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="initial_funding_amt" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_branch" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_account_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="years_with_bank" class="java.lang.String"/>
+	<field name="bank_contact" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="client_ref_1_name" class="java.lang.String"/>
+	<field name="client_ref_2_name" class="java.lang.String"/>
+	<field name="client_ref_1_address" class="java.lang.String"/>
+	<field name="client_ref_2_address" class="java.lang.String"/>
+	<field name="client_ref_1_type_id" class="java.lang.String"/>
+	<field name="client_ref_2_type_id" class="java.lang.String"/>
+	<field name="client_ref_1_home_phone" class="java.lang.String"/>
+	<field name="client_ref_2_home_phone" class="java.lang.String"/>
+	<field name="client_ref_1_cell_phone" class="java.lang.String"/>
+	<field name="client_ref_2_cell_phone" class="java.lang.String"/>
+	<field name="client_ref_1_office_phone" class="java.lang.String"/>
+	<field name="client_ref_2_office_phone" class="java.lang.String"/>
+	<field name="client_ref_1_occupation" class="java.lang.String"/>
+	<field name="client_ref_2_occupation" class="java.lang.String"/>
+	<field name="client_ref_1_confirmation_method_id" class="java.lang.Integer"/>
+	<field name="client_ref_2_confirmation_method_id" class="java.lang.Integer"/>
+	<field name="client_ref_1_type" class="java.lang.String"/>
+	<field name="client_ref_2_type" class="java.lang.String"/>
+	<field name="client_document_comment" class="java.lang.String"/>
+	<field name="client_document_expiry_date" class="java.sql.Timestamp"/>
+	<field name="client_document_id_num" class="java.lang.String"/>
+	<field name="client_document_issue_date" class="java.sql.Timestamp"/>
+	<field name="document_type_code" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="document_type_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="investor_knowledge_base_desc" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="projected_investment_levels_desc" class="java.lang.String"/>
+	<field name="deposit_frequency_desc" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="risk_preference" class="java.lang.String"/>
+	<field name="fatca_question_letter" class="java.lang.String"/>
+	<field name="fatca_require_input" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fatca_answer" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="investment_management_authority_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="communication_modes" class="java.lang.String"/>
+	<field name="investment_codes" class="java.lang.String"/>
+	<field name="investment_objective_ids" class="java.lang.String"/>
+	<field name="client_source_of_fund_ids" class="java.lang.String"/>
+	<field name="initial_sof" class="java.lang.String"/>
+	<field name="ongoing_sof" class="java.lang.String"/>
+	<field name="no_tin_reason_explanation" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nationality_other" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="net_liquid_assets" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="net_fixed_assets" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="since_what_date" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="pep_category_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<detail>
+		<band height="587" splitType="Immediate">
+			<rectangle>
+				<reportElement x="0" y="391" width="572" height="40" uuid="43ddcfee-394a-4eef-b2a1-7b7b0d240669"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="27" width="572" height="195" uuid="6287f267-86a8-4947-a9e6-997db38aff2a"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="6" width="572" height="21" forecolor="#000000" backcolor="#041B57" uuid="574c7ff8-e1c5-44e9-a407-f0804d59ec2a"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="284" width="572" height="43" uuid="205112d4-cbe3-4981-a41b-974d4cff0f3e"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="10" y="207" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="607008e6-095e-48e2-9fc5-52507932aae5"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="301" y="207" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="b40d4d85-85fb-4a9a-9651-ca8c5f1242ee"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="242" width="572" height="43" uuid="5e52df59-49fc-48a4-b200-9b2f39baaa28"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="406" y="207" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="a8b91840-f401-4522-8d2f-0619086a6473"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="104" y="207" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="3d5b9dbb-e40b-47e0-a171-e076e9534c93"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="195" y="207" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="e20c09d4-b1d8-42ed-b71f-d6751104c790"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="505" width="572" height="40" uuid="074a4dab-0416-496f-898e-3cc23514e600"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="465" width="572" height="40" uuid="37dfef16-bc9d-4609-ba98-5bf5c669622e"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="406" y="205" width="10" height="10" uuid="473f3130-7ab3-4b30-98ea-795458b63372">
+					<printWhenExpression><![CDATA[$F{communication_modes}.toLowerCase().contains("none")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="205" width="10" height="10" uuid="e7427c2f-c767-4428-a5e1-b980a878edfe">
+					<printWhenExpression><![CDATA[$F{communication_modes}.toLowerCase().contains("email")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="104" y="205" width="10" height="10" uuid="8fadc378-de87-4d39-b72b-7aeb0567d171">
+					<printWhenExpression><![CDATA[$F{communication_modes}.toLowerCase().contains("fax")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="195" y="205" width="10" height="10" uuid="df328122-37df-4094-92bc-9a63d5ae9605">
+					<printWhenExpression><![CDATA[$F{communication_modes}.toLowerCase().contains("telephone")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="301" y="205" width="10" height="10" uuid="ade9a585-c12f-4510-88ec-7de6c1b5f111">
+					<printWhenExpression><![CDATA[$F{communication_modes}.toLowerCase().contains("all")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="418" y="205" width="29" height="12" forecolor="#000000" backcolor="#FFFFFF" uuid="e962cf91-715e-4312-964b-c82c61a9e778"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[None]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="313" y="205" width="18" height="12" forecolor="#000000" backcolor="#FFFFFF" uuid="0b586531-056b-4e88-b784-0441f8e94522"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[All]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="207" y="205" width="44" height="12" forecolor="#000000" backcolor="#FFFFFF" uuid="acbc77fa-ddd7-4c4e-80e8-a7916a3358ea"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Telephone]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="116" y="205" width="22" height="12" forecolor="#000000" backcolor="#FFFFFF" uuid="cc218511-d951-4d80-a028-a53c7f27d623"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Fax]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="22" y="205" width="22" height="12" forecolor="#000000" backcolor="#FFFFFF" uuid="e26ccd7d-25dc-4111-8abd-4a50e3ddc5aa"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Email]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="7" y="190" width="176" height="12" forecolor="#000000" backcolor="#FFFFFF" uuid="d762a5fb-4118-403e-be98-78e4774731dc"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="8" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Select mode of communication:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="4" y="10" width="220" height="13" forecolor="#FFFFFF" backcolor="#FFFFFF" uuid="2744da6d-82c4-43da-9ec2-c8e5442bd283"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="9" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[ELECTRONIC COMMUNICATION INDEMNITY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="447" width="572" height="18" forecolor="#FFFFFF" backcolor="#042557" uuid="f2762475-d66a-4017-bf3b-291663b38851"/>
+				<box>
+					<pen lineWidth="0.5" lineColor="#000000"/>
+					<topPen lineWidth="0.5" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="DejaVu Sans" size="9" isBold="true" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[OFFICAL USE ONLY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="222" width="572" height="20" backcolor="#CCCCCC" uuid="e3287425-8d3b-43de-81f5-2b83500f229d"/>
+				<box topPadding="0" leftPadding="4">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font fontName="DejaVu Sans" isBold="true"/>
+				</textElement>
+				<text><![CDATA[INFORMATION SHARING]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="28" width="565" height="160" uuid="d28cc452-324e-45f4-9336-6f35ed04ef62"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[I/We hereby request that BARITA (which term shall, as applicable include Barita Investments Limited and/or Barita Unit Trusts Management Company Limited) accept intructions and communications from me/us by facsimile and electronic mail and in consideration of BARITA doing so I/we hereby agree as follows:
+(a) that BARITA may (in its discretion) act on electronic communications made by me/us from time to time and I/we voluntarily and with full knowledge take and assume anyand all risks associated therewith; (b) that once electronic communications are sent to BARITA by me/us, BARITA shall have no obligation to check or verify the authenticity
+or accuracy of electronic communications purporting to have been sent by me/us save and except that they have originated from the electronic mail address,facsimile or telephone number provided by me/us to BARITA and BARITA may act thereon as if same had been duly given by me/us; (c) that in acting on such electronic communications,
+BARITA shall be deemed to have acted properly and to have fully performed all obligations owed to me/us, notwithstanding that such electronic communications may have been initiated, sent or otherwise communicated in error or fraudulently, and I/we shall be bound by such instructions on which BARITA may act, if BARITA has in good faith
+acted in the belief that such electronic instructions were given by me/us; (d) that BARITA may, in its absolute discretion, decline to act on or in accordance with the whole or any part of an electronic communication pending further enquiry or further confirmation (whether written or otherwise) by me/us, so however that BARITA shall not be under
+any obligation to so decline in any case, and BARITA shall in no event or circumstances be liable in any respect for not so declining; (e) that communications sent by electronicmeans can sometimes only be carried out during the normal business hours of BARITA; (f) that BARITA will not be required to act on electronic communications unless they are sent from an electronic mail address, facsimile or telephone number previously notified to BARITA and (g) to release BARITA from and indemnify BARITA against all claims,losses, damages, costs and expenses howsoever arising in consequence of, or in any way related to BARITA having acted in accordance with the whole or any part of anyelectronic communication or having exercised (or failed to exercise) the discretion conferred upon BARITA hereunder]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="247" width="458" height="42" uuid="0c99beeb-24f7-47c9-918d-2f33b4a0a924"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[I/We hereby provide my/our consent for BARITA to share my/our data with affiliates of BARITA for Know-Your-Customer purposes, which
+due diligence data is required for any contract (s) and/or financial or other business dealings which I/We may have with an affiliate of
+BARITA
+]]></text>
+			</staticText>
+			<line>
+				<reportElement x="446" y="242" width="1" height="43" uuid="f332eb6b-3ee1-405f-8099-9e3ba63ea8e2"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="510" y="242" width="1" height="43" uuid="feb973c6-bcb9-41ae-8e03-080c3ee5345e"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="467" y="244" width="18" height="10" uuid="0dfb21f1-ee8a-462e-adc3-3f8445a7f24c"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[YES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="532" y="245" width="18" height="10" uuid="c7d9e962-2fa9-4c7c-aafc-1aa737f56f10"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[NO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="289" width="458" height="39" uuid="5c2a6304-8abb-40db-b597-e61d27c43584"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[I/We hereby provide my/our consent for BARITA to use my/our contact information to promote or directly market products and/or services of BARITA and/or any affiliates of BARITA and BARITA and/or its affiliates may communicate directly with me/us through various channels
+(whether electronic or otherwise) using this contact information ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="468" y="289" width="18" height="10" uuid="4bd0d237-e021-4d91-8daa-98c3c8b2cdfc"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[YES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="534" y="286" width="18" height="10" uuid="77f8e969-ac40-4ad8-9260-ac83a47c51f7"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[NO]]></text>
+			</staticText>
+			<line>
+				<reportElement x="446" y="285" width="1" height="43" uuid="e2b62e40-7b20-43cf-b3fb-f2e581f90b04"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="510" y="285" width="1" height="43" uuid="a7f9629d-1b6c-4bd3-99ae-74efba03973b"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<rectangle>
+				<reportElement x="0" y="327" width="572" height="64" uuid="e24383a9-8109-4912-8a09-5a93095ea3e0"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="332" width="363" height="13" uuid="db865bd2-764f-47a3-a88f-555bacfb010d"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[By Signing below you and your signing authorities cerify that:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="28" y="349" width="545" height="26" uuid="8ae5c0f1-c6f7-414c-9b67-75caac84f546"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[•     The information recorded on this Application is true and complete. This includes your representations on the RoadMap, which you have also acknowledged as being
+        accurate, and which forms part of this Individual Client Information Application.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="28" y="375" width="525" height="12" uuid="0a2407a1-4ccd-415e-a949-930568ffae1d"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[•       I certify that I am of legal age (ie.18 years and over) by signing hereunder.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="46" y="397" width="69" height="15" uuid="98190c73-9673-470c-95e3-2131c4c0f260"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[(Please Print Name)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="9" y="397" width="37" height="15" uuid="a6c8baad-d51e-4478-b0c0-297cc41a3456"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Applicant]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="222" y="396" width="42" height="15" uuid="f49c148c-614e-4a38-81f6-fa841c7a22e5"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Signature]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="410" y="397" width="23" height="14" uuid="7b8fbf27-65a2-473c-a1d9-27735a4d93c6"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="431" y="398" width="39" height="15" uuid="fe90670d-8397-4e66-9b06-74ac6a9acdfa"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[DD/MM/YY]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="412" width="184" height="18" uuid="45b09b3b-d85c-4cb0-888b-2850b17800ce"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{first_name}+ " " + $F{business_last_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="409" y="411" width="147" height="18" uuid="4ebad0bf-60b8-42d6-9614-d493be63893d"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd-MM-yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="211" y="391" width="1" height="40" uuid="0c5c8b61-b40f-4c8b-9860-27d496976902"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="400" y="505" width="1" height="40" uuid="3b882cad-7498-4e3f-9729-4aa841fde38a"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="399" y="391" width="1" height="40" uuid="372e3c4d-b006-49c1-84f0-b557d8075ef8"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="212" y="465" width="1" height="40" uuid="34572aa2-616d-45fb-b2cd-d6235fc3b9f0"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="411" y="471" width="23" height="14" uuid="13bafa52-b972-4a2d-8e7e-d78e16251765"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="471" width="52" height="15" uuid="87944a08-ee86-45f7-a679-6d920fb98e7e"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Advisor Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="11" y="486" width="184" height="18" uuid="b9d4a252-05a0-4afa-8515-608a1c92d53d"/>
+				<textElement markup="none">
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<line>
+				<reportElement x="400" y="465" width="1" height="40" uuid="6cab9768-4aea-456b-b962-78d8f0377960"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="432" y="472" width="39" height="15" uuid="29d3b748-bb5d-4fa7-a3d1-a82b7696478b"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[DD/MM/YY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="223" y="470" width="66" height="15" uuid="1724d248-0e4d-4f9d-ba38-24b939699c6f"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Advisor Signature]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="485" width="147" height="18" uuid="39abf650-af2b-4513-aafc-0022dc755c35"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd-MM-yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="212" y="505" width="1" height="40" uuid="8e628095-33f4-4181-bf33-8de0a7170fcd"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="11" y="526" width="184" height="18" uuid="7bf9c4f7-3815-494a-8f65-65227cb706bf"/>
+				<textElement markup="none">
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="411" y="511" width="23" height="14" uuid="66aff18f-51bc-4d8b-b32c-3bac4acd32ff"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="511" width="52" height="15" uuid="9dc1b019-f7ee-4d51-a762-b46ccc9d924b"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Advisor Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="432" y="512" width="39" height="15" uuid="d203bbc1-1617-4288-8cf3-c87da537c4e9"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="false"/>
+				</textElement>
+				<text><![CDATA[DD/MM/YY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="223" y="510" width="66" height="15" uuid="84554587-f6a0-4bc4-b969-fcbabfe2a23d"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Advisor Signature]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="410" y="525" width="147" height="18" uuid="d8dffbbd-5434-4f88-bed7-a63f904f4bad"/>
+				<textElement>
+					<font fontName="DejaVu Sans" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd-MM-yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="470" y="263" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="9bf4bab5-bf6e-4b78-82f3-dfd9664d43c2"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="473" y="264" width="10" height="10" uuid="be7c6b5a-8cec-45e9-8f6f-45105b4076ae">
+					<printWhenExpression><![CDATA[$F{allow_info_share_in_group} == true]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="535" y="263" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="08368dea-3ac4-4644-851e-71f047eae220"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="537" y="264" width="10" height="10" uuid="3ed42e04-adc3-4adf-8b3d-fcd4fb192bd1">
+					<printWhenExpression><![CDATA[$F{allow_info_share_in_group} == false]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="473" y="305" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="6c03eb1c-4795-4f85-9f0f-233c6ee788b1"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="476" y="306" width="10" height="10" uuid="096d3277-f06d-43c9-a6da-4cce5f7a2e10">
+					<printWhenExpression><![CDATA[$F{subscribe} == 1]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="536" y="304" width="8" height="8" forecolor="#000000" backcolor="#FFFFFF" uuid="718b152f-ec4e-4d54-a91c-68d115de2f41"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="538" y="305" width="10" height="10" uuid="f3c4c35f-cbc9-473b-88a4-6856f43e75f0">
+					<printWhenExpression><![CDATA[$F{subscribe} == 0]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

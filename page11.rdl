@@ -1,0 +1,993 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Mm</rd:ReportUnitType>
+  <rd:ReportID>64ed4614-7ac4-44b5-b2f4-0d7d754f7f99</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>MSRB</am:Name>
+      <am:Version>15.1.30001.02</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2025-11-12T15:49:27.4384016Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DefaultDataSource">
+      <rd:SecurityType>Integrated</rd:SecurityType>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=localhost;Initial Catalog=YourDatabase</ConnectString>
+        <IntegratedSecurity>true</IntegratedSecurity>
+      </ConnectionProperties>
+      <rd:DataSourceID>6f4f7a5c-fd59-408d-900a-fdee1b3bf82f</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="MainDataSet">
+      <Query>
+        <DataSourceName>DefaultDataSource</DataSourceName>
+        <CommandText>call SP_REPORT_CLIENT_AGREEMENT_FORM_V2($P{clientid})</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="client_start_date">
+          <rd:TypeName>DateTime</rd:TypeName>
+          <DataField>client_start_date</DataField>
+        </Field>
+        <Field Name="is_immigrant">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>is_immigrant</DataField>
+        </Field>
+        <Field Name="is_foreign_citizen">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>is_foreign_citizen</DataField>
+        </Field>
+        <Field Name="is_local">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>is_local</DataField>
+        </Field>
+        <Field Name="is_dual">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>is_dual</DataField>
+        </Field>
+        <Field Name="projected_inv_level_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>projected_inv_level_id</DataField>
+        </Field>
+        <Field Name="crp_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>crp_id</DataField>
+        </Field>
+        <Field Name="category_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>category_id</DataField>
+        </Field>
+        <Field Name="citizenship_country">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>citizenship_country</DataField>
+        </Field>
+        <Field Name="country_residence">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>country_residence</DataField>
+        </Field>
+        <Field Name="country_of_birth">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>country_of_birth</DataField>
+        </Field>
+        <Field Name="client_type_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>client_type_id</DataField>
+        </Field>
+        <Field Name="special_instructions">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>special_instructions</DataField>
+        </Field>
+        <Field Name="comment">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>comment</DataField>
+        </Field>
+        <Field Name="account_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>account_name</DataField>
+        </Field>
+        <Field Name="contact_person">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>contact_person</DataField>
+        </Field>
+        <Field Name="nature_of_business">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>nature_of_business</DataField>
+        </Field>
+        <Field Name="business_trn_no">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>business_trn_no</DataField>
+        </Field>
+        <Field Name="business_ssn_no">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>business_ssn_no</DataField>
+        </Field>
+        <Field Name="business_tin_no">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>business_tin_no</DataField>
+        </Field>
+        <Field Name="trading_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>trading_name</DataField>
+        </Field>
+        <Field Name="business_description">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>business_description</DataField>
+        </Field>
+        <Field Name="major_suppliers">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>major_suppliers</DataField>
+        </Field>
+        <Field Name="is_trustee_company">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>is_trustee_company</DataField>
+        </Field>
+        <Field Name="is_nominee_sharehdr_or_has_bearer_form_shares">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>is_nominee_sharehdr_or_has_bearer_form_shares</DataField>
+        </Field>
+        <Field Name="tax_id">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>tax_id</DataField>
+        </Field>
+        <Field Name="client_title">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_title</DataField>
+        </Field>
+        <Field Name="first_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>first_name</DataField>
+        </Field>
+        <Field Name="mid_names">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mid_names</DataField>
+        </Field>
+        <Field Name="maiden_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>maiden_name</DataField>
+        </Field>
+        <Field Name="business_last_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>business_last_name</DataField>
+        </Field>
+        <Field Name="DOB">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>DOB</DataField>
+        </Field>
+        <Field Name="emp_status_code">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>emp_status_code</DataField>
+        </Field>
+        <Field Name="employer_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>employer_name</DataField>
+        </Field>
+        <Field Name="employer_address">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>employer_address</DataField>
+        </Field>
+        <Field Name="employer_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>employer_phone</DataField>
+        </Field>
+        <Field Name="employer_parish_state">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>employer_parish_state</DataField>
+        </Field>
+        <Field Name="employer_zip_post_code">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>employer_zip_post_code</DataField>
+        </Field>
+        <Field Name="employment_years">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>employment_years</DataField>
+        </Field>
+        <Field Name="employment_details">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>employment_details</DataField>
+        </Field>
+        <Field Name="is_securities_or_brokerage">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>is_securities_or_brokerage</DataField>
+        </Field>
+        <Field Name="securities_or_brokerage_details">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>securities_or_brokerage_details</DataField>
+        </Field>
+        <Field Name="has_insider_info_privilege">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>has_insider_info_privilege</DataField>
+        </Field>
+        <Field Name="insider_info_privilege_details">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>insider_info_privilege_details</DataField>
+        </Field>
+        <Field Name="has_public_company_ctrl_pos">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>has_public_company_ctrl_pos</DataField>
+        </Field>
+        <Field Name="public_company_ctrl_pos_det">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>public_company_ctrl_pos_det</DataField>
+        </Field>
+        <Field Name="is_stock_exchange_member">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>is_stock_exchange_member</DataField>
+        </Field>
+        <Field Name="stock_exchange_member_det">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>stock_exchange_member_det</DataField>
+        </Field>
+        <Field Name="occupation">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>occupation</DataField>
+        </Field>
+        <Field Name="annual_income_range_desc">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>annual_income_range_desc</DataField>
+        </Field>
+        <Field Name="has_alt_src_of_fund">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>has_alt_src_of_fund</DataField>
+        </Field>
+        <Field Name="alt_src_of_fund">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>alt_src_of_fund</DataField>
+        </Field>
+        <Field Name="source_of_funds_id">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>source_of_funds_id</DataField>
+        </Field>
+        <Field Name="name_of_giver">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>name_of_giver</DataField>
+        </Field>
+        <Field Name="relationship_with_giver">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>relationship_with_giver</DataField>
+        </Field>
+        <Field Name="nationality">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>nationality</DataField>
+        </Field>
+        <Field Name="trn_no">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>trn_no</DataField>
+        </Field>
+        <Field Name="ssn_no">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>ssn_no</DataField>
+        </Field>
+        <Field Name="tin_no">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>tin_no</DataField>
+        </Field>
+        <Field Name="sex">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>sex</DataField>
+        </Field>
+        <Field Name="marital_status">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>marital_status</DataField>
+        </Field>
+        <Field Name="is_pep">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>is_pep</DataField>
+        </Field>
+        <Field Name="pep_details">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>pep_details</DataField>
+        </Field>
+        <Field Name="primary_address">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>primary_address</DataField>
+        </Field>
+        <Field Name="mailing_address">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mailing_address</DataField>
+        </Field>
+        <Field Name="previous_address">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>previous_address</DataField>
+        </Field>
+        <Field Name="address1">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>address1</DataField>
+        </Field>
+        <Field Name="primary_address1">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>primary_address1</DataField>
+        </Field>
+        <Field Name="primary_address2">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>primary_address2</DataField>
+        </Field>
+        <Field Name="primary_address3">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>primary_address3</DataField>
+        </Field>
+        <Field Name="primary_parish_state">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>primary_parish_state</DataField>
+        </Field>
+        <Field Name="primary_country_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>primary_country_name</DataField>
+        </Field>
+        <Field Name="primary_zip_post_code">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>primary_zip_post_code</DataField>
+        </Field>
+        <Field Name="mailing_address1">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mailing_address1</DataField>
+        </Field>
+        <Field Name="mailing_address2">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mailing_address2</DataField>
+        </Field>
+        <Field Name="mailing_address3">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mailing_address3</DataField>
+        </Field>
+        <Field Name="mailing_parish_state">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mailing_parish_state</DataField>
+        </Field>
+        <Field Name="mailing_country_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mailing_country_name</DataField>
+        </Field>
+        <Field Name="mailing_zip_post_code">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mailing_zip_post_code</DataField>
+        </Field>
+        <Field Name="previous_address1">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>previous_address1</DataField>
+        </Field>
+        <Field Name="previous_address2">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>previous_address2</DataField>
+        </Field>
+        <Field Name="previous_address3">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>previous_address3</DataField>
+        </Field>
+        <Field Name="previous_parish_state">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>previous_parish_state</DataField>
+        </Field>
+        <Field Name="previous_country_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>previous_country_name</DataField>
+        </Field>
+        <Field Name="previous_zip_post_code">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>previous_zip_post_code</DataField>
+        </Field>
+        <Field Name="home_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>home_phone</DataField>
+        </Field>
+        <Field Name="work_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>work_phone</DataField>
+        </Field>
+        <Field Name="cell_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>cell_phone</DataField>
+        </Field>
+        <Field Name="fax_number">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>fax_number</DataField>
+        </Field>
+        <Field Name="email">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>email</DataField>
+        </Field>
+        <Field Name="source_of_funds">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>source_of_funds</DataField>
+        </Field>
+        <Field Name="hold_mail">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>hold_mail</DataField>
+        </Field>
+        <Field Name="need_online_access">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>need_online_access</DataField>
+        </Field>
+        <Field Name="allow_info_share_in_group">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>allow_info_share_in_group</DataField>
+        </Field>
+        <Field Name="subscribe">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>subscribe</DataField>
+        </Field>
+        <Field Name="is_nffe">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>is_nffe</DataField>
+        </Field>
+        <Field Name="nffe_type_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>nffe_type_id</DataField>
+        </Field>
+        <Field Name="financial_institution_type_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>financial_institution_type_id</DataField>
+        </Field>
+        <Field Name="exempt_beneficial_owner">
+          <rd:TypeName>Boolean</rd:TypeName>
+          <DataField>exempt_beneficial_owner</DataField>
+        </Field>
+        <Field Name="exempt_beneficial_owner_answer">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>exempt_beneficial_owner_answer</DataField>
+        </Field>
+        <Field Name="giin">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>giin</DataField>
+        </Field>
+        <Field Name="mother_maiden_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>mother_maiden_name</DataField>
+        </Field>
+        <Field Name="is_third_party_operated">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>is_third_party_operated</DataField>
+        </Field>
+        <Field Name="third_party_operated_det">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>third_party_operated_det</DataField>
+        </Field>
+        <Field Name="annual_gross_income">
+          <rd:TypeName>Float</rd:TypeName>
+          <DataField>annual_gross_income</DataField>
+        </Field>
+        <Field Name="initial_funding_amt">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>initial_funding_amt</DataField>
+        </Field>
+        <Field Name="bank_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>bank_name</DataField>
+        </Field>
+        <Field Name="bank_branch">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>bank_branch</DataField>
+        </Field>
+        <Field Name="bank_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>bank_phone</DataField>
+        </Field>
+        <Field Name="bank_account_no">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>bank_account_no</DataField>
+        </Field>
+        <Field Name="years_with_bank">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>years_with_bank</DataField>
+        </Field>
+        <Field Name="bank_contact">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>bank_contact</DataField>
+        </Field>
+        <Field Name="client_ref_1_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_name</DataField>
+        </Field>
+        <Field Name="client_ref_2_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_name</DataField>
+        </Field>
+        <Field Name="client_ref_1_address">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_address</DataField>
+        </Field>
+        <Field Name="client_ref_2_address">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_address</DataField>
+        </Field>
+        <Field Name="client_ref_1_type_id">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_type_id</DataField>
+        </Field>
+        <Field Name="client_ref_2_type_id">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_type_id</DataField>
+        </Field>
+        <Field Name="client_ref_1_home_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_home_phone</DataField>
+        </Field>
+        <Field Name="client_ref_2_home_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_home_phone</DataField>
+        </Field>
+        <Field Name="client_ref_1_cell_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_cell_phone</DataField>
+        </Field>
+        <Field Name="client_ref_2_cell_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_cell_phone</DataField>
+        </Field>
+        <Field Name="client_ref_1_office_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_office_phone</DataField>
+        </Field>
+        <Field Name="client_ref_2_office_phone">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_office_phone</DataField>
+        </Field>
+        <Field Name="client_ref_1_occupation">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_occupation</DataField>
+        </Field>
+        <Field Name="client_ref_2_occupation">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_occupation</DataField>
+        </Field>
+        <Field Name="client_ref_1_confirmation_method_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>client_ref_1_confirmation_method_id</DataField>
+        </Field>
+        <Field Name="client_ref_2_confirmation_method_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>client_ref_2_confirmation_method_id</DataField>
+        </Field>
+        <Field Name="client_ref_1_type">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_1_type</DataField>
+        </Field>
+        <Field Name="client_ref_2_type">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_ref_2_type</DataField>
+        </Field>
+        <Field Name="client_document_comment">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_document_comment</DataField>
+        </Field>
+        <Field Name="client_document_expiry_date">
+          <rd:TypeName>DateTime</rd:TypeName>
+          <DataField>client_document_expiry_date</DataField>
+        </Field>
+        <Field Name="client_document_id_num">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_document_id_num</DataField>
+        </Field>
+        <Field Name="client_document_issue_date">
+          <rd:TypeName>DateTime</rd:TypeName>
+          <DataField>client_document_issue_date</DataField>
+        </Field>
+        <Field Name="document_type_code">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>document_type_code</DataField>
+        </Field>
+        <Field Name="document_type_name">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>document_type_name</DataField>
+        </Field>
+        <Field Name="investor_knowledge_base_desc">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>investor_knowledge_base_desc</DataField>
+        </Field>
+        <Field Name="projected_investment_levels_desc">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>projected_investment_levels_desc</DataField>
+        </Field>
+        <Field Name="deposit_frequency_desc">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>deposit_frequency_desc</DataField>
+        </Field>
+        <Field Name="risk_preference">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>risk_preference</DataField>
+        </Field>
+        <Field Name="fatca_question_letter">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>fatca_question_letter</DataField>
+        </Field>
+        <Field Name="fatca_require_input">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>fatca_require_input</DataField>
+        </Field>
+        <Field Name="fatca_answer">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>fatca_answer</DataField>
+        </Field>
+        <Field Name="investment_management_authority_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>investment_management_authority_id</DataField>
+        </Field>
+        <Field Name="communication_modes">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>communication_modes</DataField>
+        </Field>
+        <Field Name="investment_codes">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>investment_codes</DataField>
+        </Field>
+        <Field Name="investment_objective_ids">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>investment_objective_ids</DataField>
+        </Field>
+        <Field Name="client_source_of_fund_ids">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>client_source_of_fund_ids</DataField>
+        </Field>
+        <Field Name="initial_sof">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>initial_sof</DataField>
+        </Field>
+        <Field Name="ongoing_sof">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>ongoing_sof</DataField>
+        </Field>
+        <Field Name="no_tin_reason_explanation">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>no_tin_reason_explanation</DataField>
+        </Field>
+        <Field Name="nationality_other">
+          <rd:TypeName>String</rd:TypeName>
+          <DataField>nationality_other</DataField>
+        </Field>
+        <Field Name="net_liquid_assets">
+          <rd:TypeName>Float</rd:TypeName>
+          <DataField>net_liquid_assets</DataField>
+        </Field>
+        <Field Name="net_fixed_assets">
+          <rd:TypeName>Float</rd:TypeName>
+          <DataField>net_fixed_assets</DataField>
+        </Field>
+        <Field Name="since_what_date">
+          <rd:TypeName>DateTime</rd:TypeName>
+          <DataField>since_what_date</DataField>
+        </Field>
+        <Field Name="pep_category_id">
+          <rd:TypeName>Integer</rd:TypeName>
+          <DataField>pep_category_id</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Rectangle Name="band_2724857253776">
+            <ReportItems>
+              <Rectangle Name="rectangle_2724857253856">
+                <Top>30.96mm</Top>
+                <Left>0.26mm</Left>
+                <Height>11.38mm</Height>
+                <Width>151.34mm</Width>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2724857254256">
+                <Top>7.67mm</Top>
+                <Left>0.26mm</Left>
+                <Height>20.64mm</Height>
+                <Width>151.34mm</Width>
+                <ZIndex>1</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                </Style>
+              </Rectangle>
+              <Rectangle Name="rectangle_2724857254656">
+                <Top>2.12mm</Top>
+                <Left>0.26mm</Left>
+                <Height>5.56mm</Height>
+                <Width>151.34mm</Width>
+                <ZIndex>2</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <BackgroundColor>#041b57</BackgroundColor>
+                  <Color>#000000</Color>
+                </Style>
+              </Rectangle>
+              <Textbox Name="staticText_2724857255056">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>This Agreement shall commence and is entered into on the day and by the parties referred to below. You have read and fully understand and agree to the above terms and
+conditions and acknowledge receipt of a copy of this Agreement</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>10.58mm</Top>
+                <Left>0.79mm</Left>
+                <Height>9mm</Height>
+                <Width>150.28mm</Width>
+                <ZIndex>3</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                </Style>
+              </Textbox>
+              <Textbox Name="staticText_2724857255536">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>ACCEPTANCE OF GENERAL TERMS &amp; CONDITIONS FOR OPENING ACCOUNT</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>2.91mm</Top>
+                <Left>0.79mm</Left>
+                <Height>3.97mm</Height>
+                <Width>136.47mm</Width>
+                <ZIndex>4</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <BackgroundColor>#ffffff</BackgroundColor>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <Color>#ffffff</Color>
+                </Style>
+              </Textbox>
+              <Textbox Name="staticText_2724857256096">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>SIGNATURE</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>25.66mm</Top>
+                <Left>0.26mm</Left>
+                <Height>5.29mm</Height>
+                <Width>151.34mm</Width>
+                <ZIndex>5</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <BackgroundColor>#cccccc</BackgroundColor>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </Textbox>
+              <Textbox Name="staticText_2724857257056">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>Dated the</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>19.05mm</Top>
+                <Left>0.79mm</Left>
+                <Height>4.76mm</Height>
+                <Width>9mm</Width>
+                <ZIndex>6</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                </Style>
+              </Textbox>
+              <Textbox Name="textField_2724857257536">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Format(new DateTime(, "dd"))</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>19.05mm</Top>
+                <Left>9.26mm</Left>
+                <Height>4.76mm</Height>
+                <Width>14.55mm</Width>
+                <ZIndex>7</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                </Style>
+              </Textbox>
+              <Textbox Name="textField_2724857258016">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Format(new DateTime(, "MMMM"))</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>19.05mm</Top>
+                <Left>34.92mm</Left>
+                <Height>4.76mm</Height>
+                <Width>14.55mm</Width>
+                <ZIndex>8</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                </Style>
+              </Textbox>
+              <Textbox Name="staticText_2724857258496">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>day of</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>19.05mm</Top>
+                <Left>27.52mm</Left>
+                <Height>4.76mm</Height>
+                <Width>9mm</Width>
+                <ZIndex>9</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                </Style>
+              </Textbox>
+              <Textbox Name="staticText_2724857258976">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>20</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>19.05mm</Top>
+                <Left>54.24mm</Left>
+                <Height>4.76mm</Height>
+                <Width>9mm</Width>
+                <ZIndex>10</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                </Style>
+              </Textbox>
+              <Textbox Name="textField_2724857259456">
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Format(new DateTime(, "yy"))</Value>
+                        <Style />
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <Top>19.05mm</Top>
+                <Left>57.15mm</Left>
+                <Height>4.76mm</Height>
+                <Width>14.55mm</Width>
+                <ZIndex>11</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <FontFamily>DejaVu Sans</FontFamily>
+                  <FontSize>8pt</FontSize>
+                </Style>
+              </Textbox>
+            </ReportItems>
+            <Top>0mm</Top>
+            <Left>0mm</Left>
+            <Height>198.97mm</Height>
+            <Width>215.9mm</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Rectangle>
+        </ReportItems>
+        <Height>239.4mm</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>215.9mm</Width>
+      <Page>
+        <PageHeader>
+          <Height>10mm</Height>
+          <Style />
+        </PageHeader>
+        <PageFooter>
+          <Height>10mm</Height>
+          <Style />
+        </PageFooter>
+        <PageHeight>279.4mm</PageHeight>
+        <PageWidth>215.9mm</PageWidth>
+        <LeftMargin>5.29mm</LeftMargin>
+        <RightMargin>5.29mm</RightMargin>
+        <TopMargin>5.29mm</TopMargin>
+        <BottomMargin>5.29mm</BottomMargin>
+        <ColumnSpacing>0.13cm</ColumnSpacing>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="client_acc_count">
+      <DataType>Integer</DataType>
+      <Prompt>Client Acc Count</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="clientid">
+      <DataType>String</DataType>
+      <Prompt>Clientid</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+</Report>

@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="barita_client_agreement_form_page3" pageWidth="612" pageHeight="900" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c3b7ad70-d138-47f5-b4a3-bd50632bae67">
+	<property name="ireport.zoom" value="1.0791527394552884"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="343"/>
+	<subDataset name="dataset1" uuid="41399bcd-6784-42cb-84d3-16df97d01461"/>
+	<parameter name="clientid" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$P{clientid}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="signature_uri" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["http://venus3.lan.barita.com/biims_live/images/HLsignature.gif"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="logo_uri" class="java.lang.String">
+		<defaultValueExpression><![CDATA[$P{logo_uri}]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String">
+		<defaultValueExpression><![CDATA["\\\\venus3.lan.barita.com\\biims_live_fv\\reports\\Client agreement form - Individual\\"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="is_primary_account_holder" class="java.lang.Integer" isForPrompting="false">
+		<defaultValueExpression><![CDATA[1]]></defaultValueExpression>
+	</parameter>
+	<parameter name="is_joint_account_holder" class="java.lang.Integer" isForPrompting="false">
+		<defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+	</parameter>
+	<parameter name="is_minor" class="java.lang.Integer" isForPrompting="false">
+		<defaultValueExpression><![CDATA[0]]></defaultValueExpression>
+	</parameter>
+	<parameter name="print_type" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["new_account"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[{CALL SP_REPORT_CLIENT_AGREEMENT_FORM_V2($P{clientid})}]]>
+	</queryString>
+	<field name="client_start_date" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_immigrant" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_foreign_citizen" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_local" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_dual" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="projected_inv_level_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="crp_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="category_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="citizenship_country" class="java.lang.String"/>
+	<field name="country_residence" class="java.lang.String"/>
+	<field name="country_of_birth" class="java.lang.String"/>
+	<field name="client_type_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="special_instructions" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="comment" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="account_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="contact_person" class="java.lang.String"/>
+	<field name="nature_of_business" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="business_trn_no" class="java.lang.String"/>
+	<field name="business_ssn_no" class="java.lang.String"/>
+	<field name="business_tin_no" class="java.lang.String"/>
+	<field name="trading_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="business_description" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="major_suppliers" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_trustee_company" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_nominee_sharehdr_or_has_bearer_form_shares" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tax_id" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="client_title" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="first_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mid_names" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="maiden_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="business_last_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="DOB" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="emp_status_code" class="java.lang.String"/>
+	<field name="employer_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employer_address" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employer_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employer_parish_state" class="java.lang.String"/>
+	<field name="employer_zip_post_code" class="java.lang.String"/>
+	<field name="employment_years" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="employment_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_securities_or_brokerage" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="securities_or_brokerage_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="has_insider_info_privilege" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="insider_info_privilege_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="has_public_company_ctrl_pos" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="public_company_ctrl_pos_det" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_stock_exchange_member" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="stock_exchange_member_det" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="occupation" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annual_income_range_desc" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="has_alt_src_of_fund" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="alt_src_of_fund" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="source_of_funds_id" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="name_of_giver" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="relationship_with_giver" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nationality" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="trn_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="ssn_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="tin_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="sex" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="marital_status" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_pep" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="pep_details" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primary_address" class="java.lang.String"/>
+	<field name="mailing_address" class="java.lang.String"/>
+	<field name="previous_address" class="java.lang.String"/>
+	<field name="address1" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="primary_address1" class="java.lang.String"/>
+	<field name="primary_address2" class="java.lang.String"/>
+	<field name="primary_address3" class="java.lang.String"/>
+	<field name="primary_parish_state" class="java.lang.String"/>
+	<field name="primary_country_name" class="java.lang.String"/>
+	<field name="primary_zip_post_code" class="java.lang.String"/>
+	<field name="mailing_address1" class="java.lang.String"/>
+	<field name="mailing_address2" class="java.lang.String"/>
+	<field name="mailing_address3" class="java.lang.String"/>
+	<field name="mailing_parish_state" class="java.lang.String"/>
+	<field name="mailing_country_name" class="java.lang.String"/>
+	<field name="mailing_zip_post_code" class="java.lang.String"/>
+	<field name="previous_address1" class="java.lang.String"/>
+	<field name="previous_address2" class="java.lang.String"/>
+	<field name="previous_address3" class="java.lang.String"/>
+	<field name="previous_parish_state" class="java.lang.String"/>
+	<field name="previous_country_name" class="java.lang.String"/>
+	<field name="previous_zip_post_code" class="java.lang.String"/>
+	<field name="home_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="work_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="cell_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fax_number" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="email" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="source_of_funds" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="hold_mail" class="java.lang.Object">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="need_online_access" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="allow_info_share_in_group" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="subscribe" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_nffe" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nffe_type_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="financial_institution_type_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="exempt_beneficial_owner" class="java.lang.Boolean">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="exempt_beneficial_owner_answer" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="giin" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="mother_maiden_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="is_third_party_operated" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="third_party_operated_det" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="annual_gross_income" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="initial_funding_amt" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_branch" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_phone" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="bank_account_no" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="years_with_bank" class="java.lang.String"/>
+	<field name="bank_contact" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="client_ref_1_name" class="java.lang.String"/>
+	<field name="client_ref_2_name" class="java.lang.String"/>
+	<field name="client_ref_1_address" class="java.lang.String"/>
+	<field name="client_ref_2_address" class="java.lang.String"/>
+	<field name="client_ref_1_type_id" class="java.lang.String"/>
+	<field name="client_ref_2_type_id" class="java.lang.String"/>
+	<field name="client_ref_1_home_phone" class="java.lang.String"/>
+	<field name="client_ref_2_home_phone" class="java.lang.String"/>
+	<field name="client_ref_1_cell_phone" class="java.lang.String"/>
+	<field name="client_ref_2_cell_phone" class="java.lang.String"/>
+	<field name="client_ref_1_office_phone" class="java.lang.String"/>
+	<field name="client_ref_2_office_phone" class="java.lang.String"/>
+	<field name="client_ref_1_occupation" class="java.lang.String"/>
+	<field name="client_ref_2_occupation" class="java.lang.String"/>
+	<field name="client_ref_1_confirmation_method_id" class="java.lang.Integer"/>
+	<field name="client_ref_2_confirmation_method_id" class="java.lang.Integer"/>
+	<field name="client_ref_1_type" class="java.lang.String"/>
+	<field name="client_ref_2_type" class="java.lang.String"/>
+	<field name="client_document_comment" class="java.lang.String"/>
+	<field name="client_document_expiry_date" class="java.sql.Timestamp"/>
+	<field name="client_document_id_num" class="java.lang.String"/>
+	<field name="client_document_issue_date" class="java.sql.Timestamp"/>
+	<field name="document_type_code" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="document_type_name" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="investor_knowledge_base_desc" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="projected_investment_levels_desc" class="java.lang.String"/>
+	<field name="deposit_frequency_desc" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="risk_preference" class="java.lang.String"/>
+	<field name="fatca_question_letter" class="java.lang.String"/>
+	<field name="fatca_require_input" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="fatca_answer" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="investment_management_authority_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="communication_modes" class="java.lang.String"/>
+	<field name="investment_codes" class="java.lang.String"/>
+	<field name="investment_objective_ids" class="java.lang.String"/>
+	<field name="client_source_of_fund_ids" class="java.lang.String"/>
+	<field name="initial_sof" class="java.lang.String"/>
+	<field name="ongoing_sof" class="java.lang.String"/>
+	<field name="no_tin_reason_explanation" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nationality_other" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="net_liquid_assets" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="net_fixed_assets" class="java.lang.Double">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="since_what_date" class="java.sql.Date">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="pep_category_id" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<detail>
+		<band height="698" splitType="Immediate">
+			<rectangle>
+				<reportElement x="0" y="49" width="572" height="186" uuid="5d560ff1-35b6-4e51-baf6-f82f1b6e5638"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="2" width="572" height="47" forecolor="#000000" backcolor="#042557" uuid="e322e4cc-5ebd-49de-922d-397a84d1f955"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement positionType="Float" x="0" y="314" width="572" height="145" uuid="cc35440f-da31-41e5-95ec-1203706e7871"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<rectangle>
+				<reportElement positionType="Float" x="0" y="459" width="572" height="33" uuid="e65272ab-40c5-44a9-8dcd-60421d0026da"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement mode="Transparent" x="4" y="9" width="557" height="34" forecolor="#FFFFFF" uuid="7e21383b-e825-4a34-a9e4-123c1f3932b0"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="9" isStrikeThrough="false"/>
+				</textElement>
+				<text><![CDATA[TAX RESIDENCY SELF-CERTIFICATION FOR INDIVIDUALS (FATCA/CRS) The information in this section is being collected to
+facilitate the necessary due diligence required to comply with the requirement of the Foreign Account Tax Compliance Act
+(FATCA) and Common Reporting Standards (CRS). Please ensure that the information provided is correct and complete.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="55" width="345" height="10" uuid="4c3877e6-f80e-47ce-8ab3-82cf62f3d331"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Please tick either (a) or (b) or (c) and complete as appropriate.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="22" y="72" width="10" height="10" uuid="63a32106-d1da-476c-8c93-7a10da92ecad"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[a.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="37" y="72" width="329" height="10" forecolor="#000000" backcolor="#FFFFFF" uuid="08c0b465-4b57-4677-b946-31eff8403f38"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="7" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I confirm that I am a U.S Person and my U.S federal taxpayer identifying number (U.S. TIN) is:]]></text>
+			</staticText>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="11" y="74" width="6" height="6" forecolor="#000000" backcolor="#FFFFFF" uuid="3b177cb4-6dca-4461-b381-24476553e3ee"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<line>
+				<reportElement x="351" y="82" width="202" height="1" uuid="cbb3ed46-7f60-4915-8e79-cd8cb0e4bd4d"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="11" y="91" width="6" height="6" forecolor="#000000" backcolor="#FFFFFF" uuid="47f632cc-8cd0-42fa-b5dd-0f5beb85edaf"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="22" y="89" width="10" height="10" uuid="30f06744-5ce4-4d74-ab1f-0e8e3fa4bd37"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[b.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="37" y="89" width="524" height="18" forecolor="#000000" backcolor="#FFFFFF" uuid="20d5f285-2507-4cdd-96ab-a7df12c066b4"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="none">
+					<font fontName="SansSerif" size="7" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I confirm that I was born in the U.S (or a U.S territory) but I am no longer a U.S citizen as I have voluntarily surrendered my citizenship as evidenced by the attached document (Provide Proof).]]></text>
+			</staticText>
+			<rectangle radius="0">
+				<reportElement mode="Opaque" x="11" y="113" width="6" height="6" forecolor="#000000" backcolor="#FFFFFF" uuid="789c5aec-5235-466a-b5a3-234887a97a23"/>
+				<graphicElement fill="Solid">
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="22" y="111" width="10" height="10" uuid="f7642c4b-1529-4d48-98b5-e320346e3fbf"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[c.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="37" y="111" width="360" height="10" forecolor="#000000" backcolor="#FFFFFF" uuid="522a3c96-7f0d-45e5-b0e5-ce6a09316332"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="html">
+					<font fontName="SansSerif" size="7" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I confirm that I am not a U.S citizen or resident in the U.S for tax purposes.<b>State country of citizenship:</b>]]></text>
+			</staticText>
+			<line>
+				<reportElement x="368" y="122" width="143" height="1" uuid="a929217d-78f5-4017-bcb9-333bd76e0089"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="4" y="130" width="232" height="11" uuid="c868b121-d6cb-4a49-b699-86526628d02f"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Declaration of Tax Residency (other than U.S.)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="141" width="553" height="20" uuid="68135431-eba9-4419-91d6-19b57dae138a"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[Complete this section if you have non-US tax residencies. I hereby confirm that I am, for tax purposes resident in the following countries. Please indicate the tax
+identification number (TIN) for each country/jurisdiction.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="364" width="12" height="10" uuid="2f1109a9-ce0b-4c52-bc83-9ab1de925ebc"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[2.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="50" y="364" width="519" height="25" forecolor="#000000" backcolor="#FFFFFF" uuid="a06c5298-9efd-4b36-a320-f3a30f1ba696"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="html">
+					<font fontName="SansSerif" size="7" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I understand that Barita is relying on this information for the purpose of determining the status of the applicant named above in compliance with FATCA/CRS.
+Barita is not able to offer any tax advice on CRS or FATCA or its impact on the applicant. I shall seek advice from professional tax advisor for any tax questions.]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="11" y="72" width="10" height="10" uuid="1ce50b0f-d895-412c-be3a-88d26cca1ee1">
+					<printWhenExpression><![CDATA[$F{fatca_question_letter}.toLowerCase().equals("a")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="111" width="10" height="10" uuid="2689b131-7845-4d3e-a713-020c631b6464">
+					<printWhenExpression><![CDATA[$F{fatca_question_letter}.toLowerCase().equals("c")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="89" width="10" height="10" uuid="469b71af-c978-4435-9ec6-e52c49138bee">
+					<printWhenExpression><![CDATA[$F{fatca_question_letter}.toLowerCase().equals("b")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font fontName="DejaVu Sans" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["&#10004;"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="349" y="72" width="200" height="10" uuid="9d721a8f-61a3-45c8-b76f-8346d0a198c4"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fatca_question_letter} != null &&
+$F{fatca_question_letter}.toLowerCase().equals("a") &&
+Boolean.TRUE.equals($F{fatca_require_input})
+? $F{fatca_answer}
+: ""]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="365" y="111" width="150" height="10" uuid="73b2fa38-24a2-4bb7-8b5a-7f5b7fed9873"/>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fatca_question_letter} != null &&
+$F{fatca_question_letter}.toLowerCase().equals("c") &&
+Boolean.TRUE.equals($F{fatca_require_input})
+? $F{fatca_answer}
+: ""]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement positionType="Float" x="182" y="459" width="1" height="33" uuid="0ba35031-ecfe-4aca-9167-4ecf6626c42f"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="251" width="572" height="63" uuid="35252912-a265-498f-84e0-70fde6a999b7"/>
+				<subreportParameter name="clientid">
+					<subreportParameterExpression><![CDATA[$P{clientid}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "barita_client_agreement_tax_ref_sub.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" x="393" y="463" width="60" height="10" uuid="ba562156-9b14-4c16-9e2c-77ae28c377fa"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[DD/MM/YY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="319" width="68" height="11" uuid="137e8cd4-4799-4cd4-8765-ac3ec275432b"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Disclaimer]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="340" width="12" height="10" uuid="3c20eabc-7fac-4e66-95de-78ae6e332368"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[1.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="50" y="340" width="507" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="d8d2280e-35ad-4249-8905-902f0c9ee620"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="html">
+					<font fontName="SansSerif" size="7" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I confirm that the information given is true in all respects and complete, and that I/we have not withheld any information that might affect the Company’s decisions.  I/we understand that the given information may be disclosed to local and/or foreign authorities.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="177" width="260" height="15" uuid="bbe3142c-a2c0-4f48-a1b1-75958aaff240"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[If you do no t have a TIN please provide the apropriate A or B:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="66" y="198" width="368" height="15" uuid="66629e32-71ec-4770-9db3-81055c4089e3"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[- The country/jurisdiction where I am liable to pay tax does not issue TINs to its residents]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="31" y="198" width="40" height="14" uuid="7b124877-eb88-454f-a8d8-1433c4a3fc7c"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reason A ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="32" y="216" width="40" height="14" uuid="0bd69de6-74fd-414c-8e5d-3971e0fc2a0c"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reason B]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="68" y="216" width="367" height="15" uuid="6216defc-48ae-4e8e-92b6-f49499280340"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[- I have applied or will apply for a TIN, but have not yet received it. I will provide it when I receive it]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="50" y="424" width="511" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="e3ba5623-97e9-450f-b301-bceccfb321b6"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="html">
+					<font fontName="SansSerif" size="7" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I undertake to advise you promptly and provide an updated Self-Certification form within 30 days where any change in circumstances occurs, which causes any of the information contained in this form to be inaccurate or incomplete.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="424" width="12" height="10" uuid="e18d8ca7-1efa-43a4-aded-f70ce8d586e1"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[4.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" mode="Transparent" x="50" y="390" width="521" height="28" forecolor="#000000" backcolor="#FFFFFF" uuid="126c6024-9e28-47dd-939c-3b7f00df6199"/>
+				<textElement textAlignment="Left" verticalAlignment="Top" rotation="None" markup="html">
+					<font fontName="SansSerif" size="7" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[I/We permit/authorize Barita to collect, store, communicate and process information relating to the Account and all transactions therein, by Barita and any of its
+affiliates wherever situated including sharing, transfer and disclosure between them and to the authorities in and/or outside J amaica of any confidential information
+for compliance with any law or regulation whether domestic or foreign.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="23" y="390" width="12" height="10" uuid="a17656dd-5bfc-4fe4-acdf-9b65d879153b"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7"/>
+				</textElement>
+				<text><![CDATA[3]]></text>
+			</staticText>
+			<line>
+				<reportElement positionType="Float" x="359" y="459" width="1" height="33" uuid="a8bb78b9-5949-49d1-aa0b-e9bc1721fa39"/>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement positionType="Float" x="217" y="465" width="43" height="10" uuid="e1fe6b80-f30b-4990-8055-58d5ebaead0c"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Signature]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="14" y="465" width="80" height="10" uuid="90ef75a9-39f1-4b9c-adc8-bd581f8b4bf8"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Print Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="371" y="463" width="26" height="10" uuid="a77d02bb-590c-4ae5-b784-9a79161c2ea3"/>
+				<textElement verticalAlignment="Top" markup="html">
+					<font size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="14" y="474" width="162" height="16" uuid="b68eac40-e702-410c-8224-96e801028ea0"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{first_name} + " " +$F{business_last_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="369" y="476" width="162" height="16" uuid="b2717489-c9dd-4c92-ae82-2af7a204e82a"/>
+				<textElement>
+					<font size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd-MM-yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="312" width="570" height="5" uuid="771bc26e-7579-4918-ae45-6128d53ced84"/>
+				<text><![CDATA[]]></text>
+			</staticText>
+		</band>
+	</detail>
+</jasperReport>

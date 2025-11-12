@@ -533,6 +533,8 @@ class JRXMLToRDLConverter:
             self._convert_line_content(element, rdl_element)
         elif element_type == 'Rectangle':
             self._convert_rectangle_content(element, rdl_element)
+        elif element_type == 'Subreport':
+            self._convert_subreport_content(element, rdl_element)
         
         return rdl_element
 
@@ -632,12 +634,20 @@ class JRXMLToRDLConverter:
         forecolor = report_element.get('forecolor')
         if forecolor:
             color = ET.SubElement(style, 'Color')
-            color.text = f"#{forecolor}"
+            # Add # prefix only if not already present
+            if forecolor.startswith('#'):
+                color.text = forecolor
+            else:
+                color.text = f"#{forecolor}"
         
         backcolor = report_element.get('backcolor')
         if backcolor:
             background_color = ET.SubElement(style, 'BackgroundColor')
-            background_color.text = f"#{backcolor}"
+            # Add # prefix only if not already present
+            if backcolor.startswith('#'):
+                background_color.text = backcolor
+            else:
+                background_color.text = f"#{backcolor}"
         
         # Border
         border = ET.SubElement(style, 'Border')
@@ -728,6 +738,62 @@ class JRXMLToRDLConverter:
         """Convert rectangle content from JRXML to RDL."""
         # Rectangle-specific content (no additional styling needed as it's handled by _convert_styling)
         pass
+    
+    def _convert_subreport_content(self, jrxml_element: ET.Element, rdl_element: ET.Element):
+        """Convert subreport content from JRXML to RDL."""
+        # Get subreport expression (the path to the subreport file)
+        subreport_expr = jrxml_element.find(f'{{{self.jrxml_namespace}}}subreportExpression')
+        if subreport_expr is not None and subreport_expr.text:
+            # Extract the report path from the expression
+            expr_text = subreport_expr.text.strip()
+            # Clean up CDATA wrapper if present
+            if expr_text.startswith('<![CDATA[') and expr_text.endswith(']]>'):
+                expr_text = expr_text[9:-3].strip()
+            
+            # Convert JRXML expression to RDL expression
+            # Handle path concatenation: $P{SUBREPORT_DIR} + "filename.jasper"
+            # Convert to RDL: =Parameters!SUBREPORT_DIR.Value & "filename.rdl"
+            rdl_expr = self._convert_expression(expr_text)
+            
+            # Replace .jasper with .rdl in the expression
+            rdl_expr = rdl_expr.replace('.jasper', '.rdl')
+            rdl_expr = rdl_expr.replace('.jasper"', '.rdl"')
+            
+            # Set ReportName (RDL uses ReportName for the report path/name)
+            report_name = ET.SubElement(rdl_element, 'ReportName')
+            report_name.text = rdl_expr
+        
+        # Convert subreport parameters
+        subreport_params = jrxml_element.findall(f'{{{self.jrxml_namespace}}}subreportParameter')
+        if subreport_params:
+            parameters = ET.SubElement(rdl_element, 'Parameters')
+            
+            for param in subreport_params:
+                param_name = param.get('name')
+                if param_name:
+                    param_elem = ET.SubElement(parameters, 'Parameter')
+                    param_elem.set('Name', param_name)
+                    
+                    # Get parameter value expression
+                    param_expr = param.find(f'{{{self.jrxml_namespace}}}subreportParameterExpression')
+                    if param_expr is not None and param_expr.text:
+                        expr_text = param_expr.text.strip()
+                        # Clean up CDATA wrapper if present
+                        if expr_text.startswith('<![CDATA[') and expr_text.endswith(']]>'):
+                            expr_text = expr_text[9:-3].strip()
+                        
+                        # Convert to RDL expression
+                        rdl_expr = self._convert_expression(expr_text)
+                        value = ET.SubElement(param_elem, 'Value')
+                        value.text = rdl_expr
+        
+        # Handle connection expression (data source for subreport)
+        connection_expr = jrxml_element.find(f'{{{self.jrxml_namespace}}}connectionExpression')
+        if connection_expr is not None and connection_expr.text:
+            # In RDL, subreports can share the same data source
+            # We'll use the default data source name
+            # Note: RDL doesn't have a direct equivalent, but we can note it
+            pass  # RDL subreports typically use the same data source context
 
     def _convert_expression(self, jrxml_expr: str) -> str:
         """Convert JRXML expression to RDL expression."""
